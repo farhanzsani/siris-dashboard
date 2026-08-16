@@ -250,45 +250,232 @@ function Coral() {
   );
 }
 
-function BiorockStructure({ highlight }: { highlight: boolean }) {
-  const cable = useMemo(
-    () =>
-      new THREE.CatmullRomCurve3([
-        new THREE.Vector3(-1.4, -1.5, 0.6),
-        new THREE.Vector3(-0.7, -0.9, 0.2),
-        new THREE.Vector3(0, -1.2, -0.4),
-        new THREE.Vector3(0.9, -0.7, 0.1),
-        new THREE.Vector3(1.5, -1.4, 0.7),
-      ]),
-    [],
-  );
-  const rebar = "#6c7a85";
+function LargeCoralFormation({ highlight }: { highlight: boolean }) {
+  const groupRef = useRef<THREE.Group>(null);
+  
+  // Generate realistic Acropora-style branching coral structure
+  const coralStructure = useMemo(() => {
+    const structure = {
+      primaryBranches: [] as Array<{
+        angle: number;
+        height: number;
+        thickness: number;
+        tilt: number;
+        secondaries: Array<{offset: number; angle: number; length: number}>;
+      }>,
+    };
+    
+    // Create 5 primary branches with natural asymmetry
+    for (let i = 0; i < 5; i++) {
+      const baseAngle = (i / 5) * Math.PI * 2;
+      const randomOffset = (Math.random() - 0.5) * 0.6;
+      
+      const branch = {
+        angle: baseAngle + randomOffset,
+        height: 0.8 + Math.random() * 0.5,
+        thickness: 0.08 + Math.random() * 0.04,
+        tilt: 0.3 + Math.random() * 0.4,
+        secondaries: [] as Array<{offset: number; angle: number; length: number}>,
+      };
+      
+      // Add 3-5 secondary branches per primary
+      const numSecondaries = 3 + Math.floor(Math.random() * 3);
+      for (let j = 0; j < numSecondaries; j++) {
+        branch.secondaries.push({
+          offset: 0.3 + (j / numSecondaries) * 0.6,
+          angle: (Math.random() - 0.5) * Math.PI * 0.8,
+          length: 0.3 + Math.random() * 0.3,
+        });
+      }
+      
+      structure.primaryBranches.push(branch);
+    }
+    
+    return structure;
+  }, []);
+  
+  useFrame(({ clock }) => {
+    if (!groupRef.current) return;
+    const t = clock.getElapsedTime();
+    
+    // Subtle underwater sway
+    groupRef.current.rotation.z = Math.sin(t * 0.2) * 0.03;
+    groupRef.current.rotation.x = Math.cos(t * 0.15) * 0.02;
+    
+    // Very gentle breathing
+    const pulse = 1 + Math.sin(t * 0.35) * 0.01;
+    groupRef.current.scale.set(pulse, pulse, pulse);
+  });
+  
+  const coralColor = highlight ? PURPLE : CYAN;
+  
   return (
-    <group position={[-4.2, 0, -2]}>
-      {[0.9, 1.5, 2.1].map((r, i) => (
-        <mesh key={r} position={[0, -1.5 + i * 0.55, 0]} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[r, 0.035, 8, 36]} />
-          <meshStandardMaterial color={rebar} metalness={0.3} roughness={0.6} />
-        </mesh>
-      ))}
-      {Array.from({ length: 8 }, (_, i) => {
-        const a = (i / 8) * Math.PI * 2;
+    <group ref={groupRef} position={[-4.2, 0, -2]}>
+      
+      {/* Central trunk/base */}
+      <mesh position={[0, 0, 0]}>
+        <cylinderGeometry args={[0.15, 0.22, 0.6, 12]} />
+        <meshStandardMaterial
+          color={coralColor}
+          emissive={coralColor}
+          emissiveIntensity={highlight ? 0.4 : 0.12}
+          roughness={0.9}
+        />
+      </mesh>
+      
+      {/* Primary branches with tapered cylinders */}
+      {coralStructure.primaryBranches.map((branch, i) => {
+        const x = Math.cos(branch.angle) * 0.1;
+        const z = Math.sin(branch.angle) * 0.1;
+        
         return (
-          <mesh key={i} position={[Math.cos(a) * 1.9, -0.85, Math.sin(a) * 1.9]} rotation={[0.25, -a, 0]}>
-            <cylinderGeometry args={[0.03, 0.03, 1.8, 8]} />
-            <meshStandardMaterial color={rebar} metalness={0.3} roughness={0.6} />
+          <group key={`primary-${i}`} position={[x, 0.3, z]} rotation={[branch.tilt, branch.angle, 0]}>
+            {/* Main branch cylinder - tapered */}
+            <mesh position={[0, branch.height / 2, 0]}>
+              <cylinderGeometry args={[branch.thickness * 0.5, branch.thickness, branch.height, 8]} />
+              <meshStandardMaterial
+                color={coralColor}
+                emissive={coralColor}
+                emissiveIntensity={highlight ? 0.35 : 0.1}
+                roughness={0.9}
+              />
+            </mesh>
+            
+            {/* Branch tip polyps */}
+            {Array.from({ length: 6 }, (_, j) => {
+              const tipAngle = (j / 6) * Math.PI * 2;
+              const tipRadius = branch.thickness * 0.6;
+              return (
+                <mesh
+                  key={`tip-${j}`}
+                  position={[
+                    Math.cos(tipAngle) * tipRadius,
+                    branch.height,
+                    Math.sin(tipAngle) * tipRadius
+                  ]}
+                  rotation={[Math.PI / 4, tipAngle, 0]}
+                >
+                  <coneGeometry args={[0.025, 0.08, 6]} />
+                  <meshStandardMaterial
+                    color={coralColor}
+                    emissive={coralColor}
+                    emissiveIntensity={highlight ? 0.3 : 0.08}
+                    roughness={0.95}
+                  />
+                </mesh>
+              );
+            })}
+            
+            {/* Secondary branches */}
+            {branch.secondaries.map((sec, j) => {
+              const secY = branch.height * sec.offset;
+              const secX = Math.cos(sec.angle) * branch.thickness * 1.5;
+              const secZ = Math.sin(sec.angle) * branch.thickness * 1.5;
+              
+              return (
+                <group key={`sec-${j}`} position={[secX, secY, secZ]} rotation={[0.5, sec.angle, 0]}>
+                  <mesh position={[0, sec.length / 2, 0]}>
+                    <cylinderGeometry args={[0.02, 0.04, sec.length, 6]} />
+                    <meshStandardMaterial
+                      color={coralColor}
+                      emissive={coralColor}
+                      emissiveIntensity={highlight ? 0.25 : 0.08}
+                      roughness={0.92}
+                    />
+                  </mesh>
+                  
+                  {/* Secondary tip polyps */}
+                  {Array.from({ length: 4 }, (_, k) => {
+                    const pAngle = (k / 4) * Math.PI * 2;
+                    return (
+                      <mesh
+                        key={`sec-tip-${k}`}
+                        position={[
+                          Math.cos(pAngle) * 0.03,
+                          sec.length,
+                          Math.sin(pAngle) * 0.03
+                        ]}
+                        rotation={[Math.PI / 6, pAngle, 0]}
+                      >
+                        <coneGeometry args={[0.015, 0.05, 5]} />
+                        <meshStandardMaterial
+                          color={coralColor}
+                          emissive={coralColor}
+                          emissiveIntensity={highlight ? 0.2 : 0.05}
+                          roughness={1}
+                        />
+                      </mesh>
+                    );
+                  })}
+                </group>
+              );
+            })}
+            
+            {/* Surface polyps along main branch */}
+            {Array.from({ length: 8 }, (_, j) => {
+              const polyAngle = (j / 8) * Math.PI * 2;
+              const polyHeight = (j / 8) * branch.height * 0.8;
+              const polyRadius = branch.thickness * (1 - j / 16);
+              
+              return (
+                <mesh
+                  key={`surface-${j}`}
+                  position={[
+                    Math.cos(polyAngle) * polyRadius,
+                    polyHeight,
+                    Math.sin(polyAngle) * polyRadius
+                  ]}
+                  rotation={[Math.PI / 3, polyAngle, 0]}
+                >
+                  <coneGeometry args={[0.02, 0.06, 5]} />
+                  <meshStandardMaterial
+                    color={coralColor}
+                    emissive={coralColor}
+                    emissiveIntensity={highlight ? 0.18 : 0.04}
+                    roughness={0.98}
+                  />
+                </mesh>
+              );
+            })}
+          </group>
+        );
+      })}
+      
+      {/* Base polyp cluster */}
+      {Array.from({ length: 20 }, (_, i) => {
+        const angle = Math.random() * Math.PI * 2;
+        const radius = 0.1 + Math.random() * 0.15;
+        const height = -0.1 + Math.random() * 0.3;
+        
+        return (
+          <mesh
+            key={`base-${i}`}
+            position={[
+              Math.cos(angle) * radius,
+              height,
+              Math.sin(angle) * radius
+            ]}
+            rotation={[Math.random() * 0.4, angle, Math.random() * 0.3]}
+          >
+            <coneGeometry args={[0.02, 0.08, 5]} />
+            <meshStandardMaterial
+              color={coralColor}
+              emissive={coralColor}
+              emissiveIntensity={highlight ? 0.15 : 0.03}
+              roughness={1}
+            />
           </mesh>
         );
       })}
-      <mesh>
-        <tubeGeometry args={[cable, 60, 0.05, 8, false]} />
-        <meshStandardMaterial
-          color={highlight ? PURPLE : CYAN}
-          emissive={highlight ? PURPLE : CYAN}
-          emissiveIntensity={highlight ? 2 : 1.1}
-        />
-      </mesh>
-      <pointLight position={[0, -1, 0]} intensity={highlight ? 8 : 3} distance={6} color={highlight ? PURPLE : CYAN} />
+      
+      {/* Lighting */}
+      <pointLight
+        position={[0, 0.5, 0]}
+        intensity={highlight ? 6 : 2}
+        distance={3}
+        color={coralColor}
+      />
+      
     </group>
   );
 }
@@ -448,7 +635,7 @@ function Rig({ highlight, onHover, onSelect }: { highlight: string | null; onHov
       <LightBeams />
       <Seafloor />
       <Coral />
-      <BiorockStructure highlight={highlight === "biorock"} />
+      <LargeCoralFormation highlight={highlight === "biorock"} />
       <GhostNet />
       <DebrisBits />
       <Motes />

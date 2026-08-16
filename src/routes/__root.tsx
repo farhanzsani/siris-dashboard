@@ -84,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "SIRIS is a research prototype of an AI- and IoT-enabled robotic ecosystem for coral reef monitoring, Biorock monitoring and marine debris removal.",
+          "SIRIS is a research prototype of an AI- and IoT-enabled robotic ecosystem for coral reef monitoring and marine debris removal.",
       },
       { name: "author", content: "SIRIS Research Prototype" },
       { property: "og:title", content: "SIRIS — Subsea Intelligent Remote Intervention System" },

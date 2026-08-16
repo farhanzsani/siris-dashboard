@@ -5,14 +5,12 @@ import type { MapSite, SiteKind } from "@/lib/siris-data";
 
 const KIND_LABEL: Record<SiteKind, string> = {
   reef: "Reef site",
-  biorock: "Biorock site",
   debris: "Debris cluster",
   ghost: "Ghost gear zone",
 };
 
 const KIND_TONE: Record<SiteKind, string> = {
   reef: "bg-primary shadow-[0_0_14px_var(--color-primary)]",
-  biorock: "bg-secondary shadow-[0_0_14px_var(--color-secondary)]",
   debris: "bg-warning shadow-[0_0_14px_var(--color-warning)]",
   ghost: "bg-critical shadow-[0_0_14px_var(--color-critical)]",
 };
@@ -36,7 +34,7 @@ export function SiteMap({ sites, caption }: { sites: MapSite[]; caption?: string
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
-        {(["all", "reef", "biorock", "debris", "ghost"] as const).map((k) => (
+        {(["all", "reef", "debris", "ghost"] as const).map((k) => (
           <button
             key={k}
             type="button"

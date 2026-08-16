@@ -13,18 +13,16 @@ export const SYSTEM = {
 
 export const DETECTION_CLASSES = [
   { label: "Coral", confidence: 97 },
-  { label: "Biorock", confidence: 89 },
   { label: "Ghost Gear", confidence: 94 },
   { label: "Marine Debris", confidence: 91 },
-  { label: "Biorock Cable", confidence: 93 },
 ] as const;
 
 export const IMPACT_STATS = [
   { label: "Marine Debris Removed", value: 103, unit: "items" },
   { label: "Ghost Gear Removed", value: 39, unit: "items" },
   { label: "Reef Sites Monitored", value: 24, unit: "sites" },
-  { label: "Missions Completed", value: 7, unit: "missions" },
-  { label: "Verified Interventions", value: 103, unit: "events" },
+  { label: "Missions Completed", value: 6, unit: "missions" },
+  { label: "Verified Interventions", value: 78, unit: "events" },
 ] as const;
 
 export const DEBRIS_STATS = [
@@ -42,7 +40,7 @@ export const DEBRIS_CATEGORIES = [
   { name: "Other", detected: 12, removed: 6 },
 ] as const;
 
-export type SiteKind = "reef" | "biorock" | "debris" | "ghost";
+export type SiteKind = "reef" | "debris" | "ghost";
 export type Status = "NORMAL" | "WARNING" | "CRITICAL";
 
 export type MapSite = {
@@ -60,9 +58,6 @@ export const MAP_SITES: MapSite[] = [
   { id: "R-01", name: "Raja Ampat Sector A", kind: "reef", x: 74, y: 34, status: "NORMAL", summary: "Reef coverage survey, aggregated grid" },
   { id: "R-02", name: "Raja Ampat Sector C", kind: "reef", x: 79, y: 41, status: "WARNING", summary: "Debris contact observed near reef edge" },
   { id: "R-03", name: "Wakatobi North", kind: "reef", x: 62, y: 58, status: "NORMAL", summary: "Routine monitoring cadence" },
-  { id: "B-01", name: "Nusa Penida Biorock Array", kind: "biorock", x: 44, y: 66, status: "NORMAL", summary: "Structure and cable run nominal" },
-  { id: "B-02", name: "Pemuteran Biorock Array", kind: "biorock", x: 37, y: 60, status: "WARNING", summary: "Partial cable abrasion indication" },
-  { id: "B-03", name: "Gili Trawangan Array", kind: "biorock", x: 41, y: 72, status: "CRITICAL", summary: "Cable damage indication + debris contact" },
   { id: "D-01", name: "Debris Cluster 1", kind: "debris", x: 55, y: 47, status: "WARNING", summary: "Mixed plastic and metal debris field" },
   { id: "D-02", name: "Debris Cluster 2", kind: "debris", x: 68, y: 25, status: "NORMAL", summary: "Cleared in mission #021" },
   { id: "G-01", name: "Ghost Gear Zone A", kind: "ghost", x: 50, y: 31, status: "CRITICAL", summary: "Drifting net segments, high entanglement risk" },
@@ -106,8 +101,8 @@ export const REMOVAL_TREND = [
   { month: "Apr", removed: 13, detected: 20 },
   { month: "May", removed: 17, detected: 22 },
   { month: "Jun", removed: 21, detected: 24 },
-  { month: "Jul", removed: 16, detected: 19 },
-  { month: "Aug", removed: 18, detected: 17 },
+  { month: "Jul", removed: 18, detected: 19 },
+  { month: "Aug", removed: 16, detected: 17 },
 ];
 
 export const REEF_METRICS = [
@@ -115,21 +110,6 @@ export const REEF_METRICS = [
   { label: "Monitoring Coverage", value: "86%", status: "NORMAL" as Status, note: "Planned survey grid completed" },
   { label: "Detected Debris (Reef Zone)", value: "23 items", status: "WARNING" as Status, note: "Mostly line and plastic fragments" },
   { label: "Observed Changes", value: "+4 growth flags", status: "NORMAL" as Status, note: "Frame-to-frame comparison, demo model" },
-];
-
-export const BIOROCK_METRICS = [
-  { label: "Structure Status", value: "Nominal", status: "NORMAL" as Status, note: "Frame geometry intact across 3 arrays" },
-  { label: "Electrical Cable Condition", value: "Attention", status: "WARNING" as Status, note: "Abrasion indication on run B-02" },
-  { label: "Visible Cable Damage", value: "1 segment", status: "CRITICAL" as Status, note: "Array B-03, operator review required" },
-  { label: "Debris Contact", value: "2 points", status: "WARNING" as Status, note: "Net fragment resting on frame" },
-  { label: "Biofouling Indication", value: "Moderate", status: "WARNING" as Status, note: "Visual indication only, not quantified" },
-];
-
-export const BIOROCK_HISTORY = [
-  { date: "2026-08-12", event: "Cable run B-03 flagged for damage indication", status: "CRITICAL" as Status },
-  { date: "2026-08-04", event: "Net fragment removed from array B-02 frame", status: "NORMAL" as Status },
-  { date: "2026-07-21", event: "Biofouling indication increased on array B-01", status: "WARNING" as Status },
-  { date: "2026-07-02", event: "Full structural survey completed, all arrays", status: "NORMAL" as Status },
 ];
 
 export const TELEMETRY_BASE = {
@@ -144,7 +124,6 @@ export const TELEMETRY_BASE = {
 
 export const AI_DETECTIONS = [
   { label: "GHOST GEAR", confidence: 94, distance: "2.3 m", tone: "critical" as const, box: { x: 16, y: 28, w: 38, h: 40 } },
-  { label: "BIOROCK CABLE", confidence: 93, distance: "1.1 m", tone: "warning" as const, box: { x: 58, y: 55, w: 30, h: 20 } },
   { label: "CORAL", confidence: 97, distance: "3.6 m", tone: "primary" as const, box: { x: 62, y: 20, w: 26, h: 24 } },
 ];
 
@@ -167,9 +146,9 @@ export const AUDIT_TIMELINE = [
 ];
 
 export const DATASET = [
-  { label: "Total Images", value: 24582 },
-  { label: "Annotated", value: 21431 },
-  { label: "Unlabeled", value: 3151 },
+  { label: "Total Images", value: 18315 },
+  { label: "Annotated", value: 15735 },
+  { label: "Unlabeled", value: 2580 },
 ];
 
 export const AI_MODEL = [
@@ -181,10 +160,8 @@ export const AI_MODEL = [
 
 export const CLASS_BALANCE = [
   { name: "Coral", value: 7420 },
-  { name: "Biorock", value: 3980 },
   { name: "Marine Debris", value: 5210 },
   { name: "Ghost Gear", value: 3105 },
-  { name: "Biorock Cable", value: 1716 },
 ];
 
 export const INFERENCE_TREND = [
@@ -211,7 +188,7 @@ export const TECH_NODES = [
   { key: "iot", title: "IoT", tagline: "Telemetry + mission data transmission", detail: "Sensor and mission telemetry streamed through an IoT gateway into the SIRIS data platform." },
   { key: "hitl", title: "Human-in-the-Loop", tagline: "AI recommendation + operator confirmation", detail: "The AI proposes; the operator decides. No autonomous intervention is performed in this prototype." },
   { key: "secure", title: "Secure Data", tagline: "Controlled access + protected communication", detail: "Role-based access, protected mission data and a secure communication architecture between robot, platform and portals." },
-  { key: "impact", title: "Impact Analytics", tagline: "Monitoring + environmental statistics", detail: "Aggregated reef, Biorock and debris-removal statistics published to the public platform." },
+  { key: "impact", title: "Impact Analytics", tagline: "Monitoring + environmental statistics", detail: "Aggregated reef and debris-removal statistics published to the public platform." },
 ];
 
 export const PIPELINE = [
@@ -287,13 +264,13 @@ export const HOTSPOTS: Hotspot[] = [
   },
   {
     key: "biorock",
-    label: "BIOROCK",
-    title: "Biorock Monitoring",
+    label: "CORAL REEF",
+    title: "Coral Reef Monitoring",
     blurb:
-      "Structure geometry, electrical cable runs, debris contact and biofouling indications are logged each survey.",
+      "Large coral formations are monitored for health, growth patterns, biodiversity and environmental conditions during each survey.",
     metrics: [
-      { label: "Arrays monitored", value: "3" },
-      { label: "Cable alerts", value: "1 segment" },
+      { label: "Formations tracked", value: "3" },
+      { label: "Health status", value: "Nominal" },
     ],
     position: [-2.9, -0.35, -1.4],
   },

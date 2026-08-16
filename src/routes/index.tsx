@@ -13,7 +13,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "AI- and IoT-enabled robotic ecosystem for coral reef monitoring, Biorock condition monitoring and marine debris removal. Research prototype with simulated data.",
+          "AI- and IoT-enabled robotic ecosystem for coral reef monitoring and marine debris removal. Research prototype with simulated data.",
       },
       { property: "og:title", content: "SIRIS — Subsea Intelligent Remote Intervention System" },
       {

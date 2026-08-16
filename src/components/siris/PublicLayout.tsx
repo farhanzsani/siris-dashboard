@@ -7,7 +7,6 @@ import { SYSTEM } from "@/lib/siris-data";
 const NAV = [
   { to: "/", label: "Home" },
   { to: "/impact", label: "Impact" },
-  { to: "/reef-biorock", label: "Reef & Biorock" },
   { to: "/marine-debris", label: "Marine Debris" },
   { to: "/technology", label: "Technology" },
   { to: "/about", label: "About" },
@@ -91,7 +90,7 @@ export function PublicFooter() {
             <p className="font-display text-sm font-semibold tracking-[0.28em]">SIRIS</p>
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
               Subsea Intelligent Remote Intervention System — a university research prototype for an AI- and
-              IoT-enabled robotic ecosystem supporting coral reef monitoring, Biorock condition monitoring, marine
+              IoT-enabled robotic ecosystem supporting coral reef monitoring, marine
               debris removal and ghost gear intervention.
             </p>
           </div>

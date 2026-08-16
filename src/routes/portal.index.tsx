@@ -45,7 +45,7 @@ function MissionDashboard() {
                 <Eyebrow>AI Recommendation</Eyebrow>
                 <p className="mt-2 font-display text-lg font-semibold">Ghost Gear detected</p>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  Entanglement risk near Biorock cable run. AI proposes removal; operator authorization required.
+                  Entanglement risk detected in monitored area. AI proposes removal; operator authorization required.
                 </p>
               </div>
               <div className="flex gap-6">

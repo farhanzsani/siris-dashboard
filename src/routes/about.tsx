@@ -28,7 +28,7 @@ function AboutPage() {
       <SectionHeading
         eyebrow="About"
         title="A research prototype for subsea intervention"
-        description="SIRIS explores how an underwater robot, AI perception, IoT telemetry and a human operator can work together to monitor coral reefs and Biorock structures and to remove marine debris and ghost gear."
+        description="SIRIS explores how an underwater robot, AI perception, IoT telemetry and a human operator can work together to monitor coral reefs and to remove marine debris and ghost gear."
         right={<SimBadge label="Prototype / Concept" />}
       />
 
@@ -37,8 +37,7 @@ function AboutPage() {
           <Eyebrow>Scope</Eyebrow>
           <div className="mt-5 space-y-4 text-sm leading-relaxed text-muted-foreground">
             <p>
-              The SIRIS concept covers four mission types: coral reef monitoring, Biorock condition monitoring
-              (including electrical cable runs), marine debris removal and ghost gear intervention. Each mission follows
+              The SIRIS concept covers three mission types: coral reef monitoring, marine debris removal and ghost gear intervention. Each mission follows
               the same loop — perceive, assess, authorize, intervene, verify, publish.
             </p>
             <p>

@@ -15,7 +15,6 @@ import { Route as ImpactRouteImport } from './routes/impact'
 import { Route as MarineDebrisRouteImport } from './routes/marine-debris'
 import { Route as OperatorRouteImport } from './routes/operator'
 import { Route as PortalRouteImport } from './routes/portal'
-import { Route as ReefBiorockRouteImport } from './routes/reef-biorock'
 import { Route as TechnologyRouteImport } from './routes/technology'
 import { Route as PortalIndexRouteImport } from './routes/portal.index'
 import { Route as PortalAnalyticsRouteImport } from './routes/portal.analytics'
@@ -54,11 +53,6 @@ const OperatorRoute = OperatorRouteImport.update({
 const PortalRoute = PortalRouteImport.update({
   id: '/portal',
   path: '/portal',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReefBiorockRoute = ReefBiorockRouteImport.update({
-  id: '/reef-biorock',
-  path: '/reef-biorock',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TechnologyRoute = TechnologyRouteImport.update({
@@ -114,7 +108,6 @@ export interface FileRoutesByFullPath {
   '/marine-debris': typeof MarineDebrisRoute
   '/operator': typeof OperatorRoute
   '/portal': typeof PortalRouteWithChildren
-  '/reef-biorock': typeof ReefBiorockRoute
   '/technology': typeof TechnologyRoute
   '/portal/analytics': typeof PortalAnalyticsRoute
   '/portal/history': typeof PortalHistoryRoute
@@ -131,7 +124,6 @@ export interface FileRoutesByTo {
   '/impact': typeof ImpactRoute
   '/marine-debris': typeof MarineDebrisRoute
   '/operator': typeof OperatorRoute
-  '/reef-biorock': typeof ReefBiorockRoute
   '/technology': typeof TechnologyRoute
   '/portal/analytics': typeof PortalAnalyticsRoute
   '/portal/history': typeof PortalHistoryRoute
@@ -150,7 +142,6 @@ export interface FileRoutesById {
   '/marine-debris': typeof MarineDebrisRoute
   '/operator': typeof OperatorRoute
   '/portal': typeof PortalRouteWithChildren
-  '/reef-biorock': typeof ReefBiorockRoute
   '/technology': typeof TechnologyRoute
   '/portal/analytics': typeof PortalAnalyticsRoute
   '/portal/history': typeof PortalHistoryRoute
@@ -170,7 +161,6 @@ export interface FileRouteTypes {
     | '/marine-debris'
     | '/operator'
     | '/portal'
-    | '/reef-biorock'
     | '/technology'
     | '/portal/analytics'
     | '/portal/history'
@@ -187,7 +177,6 @@ export interface FileRouteTypes {
     | '/impact'
     | '/marine-debris'
     | '/operator'
-    | '/reef-biorock'
     | '/technology'
     | '/portal/analytics'
     | '/portal/history'
@@ -205,7 +194,6 @@ export interface FileRouteTypes {
     | '/marine-debris'
     | '/operator'
     | '/portal'
-    | '/reef-biorock'
     | '/technology'
     | '/portal/analytics'
     | '/portal/history'
@@ -224,7 +212,6 @@ export interface RootRouteChildren {
   MarineDebrisRoute: typeof MarineDebrisRoute
   OperatorRoute: typeof OperatorRoute
   PortalRoute: typeof PortalRouteWithChildren
-  ReefBiorockRoute: typeof ReefBiorockRoute
   TechnologyRoute: typeof TechnologyRoute
 }
 
@@ -270,13 +257,6 @@ declare module '@tanstack/react-router' {
       path: '/portal'
       fullPath: '/portal'
       preLoaderRoute: typeof PortalRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reef-biorock': {
-      id: '/reef-biorock'
-      path: '/reef-biorock'
-      fullPath: '/reef-biorock'
-      preLoaderRoute: typeof ReefBiorockRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/technology': {
@@ -377,7 +357,6 @@ const rootRouteChildren: RootRouteChildren = {
   MarineDebrisRoute: MarineDebrisRoute,
   OperatorRoute: OperatorRoute,
   PortalRoute: PortalRouteWithChildren,
-  ReefBiorockRoute: ReefBiorockRoute,
   TechnologyRoute: TechnologyRoute,
 }
 export const routeTree = rootRouteImport
